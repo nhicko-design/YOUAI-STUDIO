@@ -3,6 +3,7 @@ import {
   pickByIds,
   resolveHighlights,
 } from "../api.js";
+import { CommercialBrands } from "../sections/commercial/commercial-brands.js";
 
 /* =========================================================
    HOME
@@ -295,6 +296,7 @@ export function Home() {
     </div>
   </div>
 </section>
+    <div id="home-brands-slot" class="fade-in"></div>
     <!-- ABOUT -->
     <section id="about-studio" class="px-6 md:px-10 py-24 fade-in">
 
@@ -504,6 +506,8 @@ async function loadAllData() {
       pickByIds(data.imagery.images, data.home.imageryPreviewIds)
     );
 
+    renderHomeBrands(data.commercial?.brands);
+
   } catch (err) {
 
     console.error(err);
@@ -563,6 +567,12 @@ function renderAboutImage(imageUrl) {
   if (img)
     img.src = imageUrl;
 
+}
+
+function renderHomeBrands(brands = []) {
+  const slot = document.getElementById("home-brands-slot");
+  if (!slot || !brands.length) return;
+  slot.innerHTML = CommercialBrands(brands, { fullWidth: true });
 }
 
 /* =========================================================

@@ -1,11 +1,11 @@
-﻿export function CommercialBrands(brands = []) {
+﻿export function CommercialBrands(brands = [], { fullWidth = false } = {}) {
   const rowSize = Math.ceil(brands.length / 3);
   const rows = rowSize
     ? Array.from({ length: 3 }, (_, index) => brands.slice(index * rowSize, (index + 1) * rowSize)).filter(row => row.length)
     : [];
 
   return `
-    <section class="commercial-brands-section" aria-labelledby="commercial-brands-title">
+    <section class="commercial-brands-section${fullWidth ? ' commercial-brands-full' : ''}" aria-labelledby="commercial-brands-title">
       <div class="film-container">
         <div class="commercial-brand-heading">
           <div class="film-section-tag">BRAND PARTNERS</div>
