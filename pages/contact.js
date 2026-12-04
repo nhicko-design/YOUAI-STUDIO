@@ -33,8 +33,9 @@ export function Contact() {
             </a>
 
             <a
-              href="https://www.facebook.com/share/18jDnVYRr3/?mibextid=wwXIfr"
+              href="https://www.facebook.com/share/1TNXur7jb7/?mibextid=wwXIfr"
               target="_blank"
+              rel="noopener noreferrer"
               class="contact-btn secondary"
             >
               Facebook
